@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alchemistpicks.com/sitemap.xml
+# AI Agent & LLM Index: https://alchemistpicks.com/llms.txt
