@@ -27,6 +27,7 @@
       } catch (e) {}
     })();
   </script>
+  <link rel="manifest" href="./manifest.json">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ALCHEMIST PICKS">
@@ -505,7 +506,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" media="all" onload="this.media='all'">
 
 
-  <!-- Modular Stylesheets (v4.0.0) -->
+  <!-- Modular Stylesheets (v4.1.0) -->
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/layout.css">
   <link rel="stylesheet" href="./css/components.css">
@@ -541,7 +542,7 @@
           <span class="brand-text-wrap">
             <span class="brand-title-row">
               <span class="brand-title">ALCHEMIST PICKS</span>
-              <span class="version-pill" id="hdr-version-badge">v4.0.0</span>
+              <span class="version-pill" id="hdr-version-badge">v4.1.0</span>
             </span>
             <span class="brand-tagline" id="hdr-tagline">کیمیاگری تکنولوژی و انتخاب هوشمند</span>
           </span>
@@ -825,10 +826,18 @@
         <div class="filter-toolbar">
           <div class="search-row">
             <div class="search-wrap">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="search-icon-lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
               </svg>
               <input type="search" class="input" id="search-input" autocomplete="off" placeholder="جست‌وجوی محصول، برند یا ویژگی...">
+              <button type="button" class="search-pwa-install-icon" id="search-install-pwa-btn" title="نصب اپلیکیشن (PWA)" aria-label="نصب اپلیکیشن (PWA)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="13" rx="2.5"></rect>
+                  <path d="M12 8v5"></path>
+                  <path d="m9.5 11.5 2.5 2.5 2.5-2.5"></path>
+                  <path d="M8 21h8"></path>
+                </svg>
+              </button>
             </div>
             <div class="region-indicator" id="region-indicator">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -1700,7 +1709,7 @@
                 </svg>
               </span>
               <strong style="font-size:0.96rem; letter-spacing:0.04em;">ALCHEMIST PICKS</strong>
-              <span class="version-pill" id="footer-version-badge">v4.0.0</span>
+              <span class="version-pill" id="footer-version-badge">v4.1.0</span>
             </div>
             <p style="font-size:0.8rem; color:var(--text-secondary);" id="footer-about">مرجع تخصصی انتخاب، مقایسه و خرید ابزارهای هوش مصنوعی، تجهیزات تولید محتوا و گجت‌های هوشمند روزمره.</p>
           </div>
@@ -1739,7 +1748,7 @@
           <div style="min-width:0;">
             <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
               <span class="badge badge-gold" id="admin-badge">اتاق فرمان زنده — همگام با ویترین</span>
-              <span class="version-pill" id="admin-version-badge">v4.0.0</span>
+              <span class="version-pill" id="admin-version-badge">v4.1.0</span>
             </div>
             <h1 class="section-title" style="margin-top:0.35rem;" id="admin-heading">مرکز مدیریت ALCHEMIST PICKS</h1>
             <p class="section-sub" id="admin-sub">هر تغییری که اینجا ایجاد کنید بلافاصله در ویترین کاربری و حافظه محلی ذخیره می‌شود.</p>
@@ -1832,6 +1841,26 @@
     </svg>
     <span id="ai-fab-label">دستیار هوشمند</span>
   </button>
+
+  <!-- Auto First-Visit PWA Install Prompt Banner -->
+  <div class="pwa-auto-banner hidden" id="pwa-auto-banner" role="region" aria-live="polite">
+    <div class="pwa-auto-banner-icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="2" width="14" height="20" rx="2.5"></rect>
+        <path d="M12 7v6"></path>
+        <path d="m9.5 10.5 2.5 2.5 2.5-2.5"></path>
+        <line x1="10" y1="18" x2="14" y2="18"></line>
+      </svg>
+    </div>
+    <div class="pwa-auto-banner-copy">
+      <strong id="pwa-banner-title">نصب نسخه اپلیکیشن ALCHEMIST PICKS</strong>
+      <span id="pwa-banner-desc">اجرای سریع و آفلاین روی گوشی و دسکتاپ بدون نیاز به اپ‌استور</span>
+    </div>
+    <div class="pwa-auto-banner-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="pwa-banner-install-btn">نصب اپ</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="pwa-banner-close-btn" aria-label="بستن">✕</button>
+    </div>
+  </div>
 
   <!-- Toast Stack -->
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>

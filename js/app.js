@@ -1,5 +1,5 @@
 'use strict';
-/* ALCHEMIST PICKS v4.0.0 — Master Render, Event Delegation, Geo Engine & Bootstrap */
+/* ALCHEMIST PICKS v4.1.0 — Master Render, Event Delegation, Geo Engine & Bootstrap */
 
 /* ======================================================================
    10. MASTER RENDER & EVENT DELEGATION
@@ -7,6 +7,7 @@
 function renderApp() {
   applyDocumentMeta();
   renderHeader();
+  if (typeof syncPwaInstallUiState === 'function') syncPwaInstallUiState();
 
   const sf = document.getElementById('storefront-view');
   const ad = document.getElementById('admin-view');
@@ -354,11 +355,94 @@ function bindGlobalEvents() {
     showToast(t('leadSuccess'), 'success');
   });
 
-  // PWA Install & Guide
+  // PWA Install, Auto-Prompt & Standalone Detection (v4.1.0)
+  function isAppInstalledStandalone() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  }
+
+  window.syncPwaInstallUiState = function syncPwaInstallUiState() {
+    const installed = isAppInstalledStandalone();
+    const banner = document.getElementById('pwa-auto-banner');
+    const searchInstallBtn = document.getElementById('search-install-pwa-btn');
+    const hdrInstallBtn = document.getElementById('hdr-install-pwa-btn');
+
+    if (searchInstallBtn) {
+      searchInstallBtn.title = t('pwaModalTitle');
+      searchInstallBtn.setAttribute('aria-label', t('pwaModalTitle'));
+    }
+
+    if (installed) {
+      if (banner) banner.classList.add('hidden');
+      if (searchInstallBtn) searchInstallBtn.classList.add('hidden');
+      if (hdrInstallBtn) hdrInstallBtn.classList.add('hidden');
+      return;
+    }
+
+    const dismissedAt = Number(localStorage.getItem('alch_pwa_banner_dismissed') || 0);
+    const recentlyDismissed = dismissedAt && (Date.now() - dismissedAt < 24 * 60 * 60 * 1000);
+    if (banner && !recentlyDismissed) {
+      const bTitle = document.getElementById('pwa-banner-title');
+      const bDesc = document.getElementById('pwa-banner-desc');
+      const bBtn = document.getElementById('pwa-banner-install-btn');
+      if (bTitle) bTitle.textContent = t('pwaModalTitle');
+      if (bDesc) bDesc.textContent = t('pwaBen1Desc');
+      if (bBtn) bBtn.textContent = t('installPwaShort');
+      banner.classList.remove('hidden');
+    }
+  };
+
+  let autoNativePromptTriggered = false;
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     uiState.deferredInstallPrompt = e;
+    syncPwaInstallUiState();
+
+    // Trigger native Chrome "Install app" prompt on first user gesture if not dismissed
+    const triggerOnFirstGesture = async () => {
+      if (autoNativePromptTriggered || !uiState.deferredInstallPrompt || isAppInstalledStandalone()) return;
+      const dismissedAt = Number(localStorage.getItem('alch_pwa_banner_dismissed') || 0);
+      if (dismissedAt && (Date.now() - dismissedAt < 24 * 60 * 60 * 1000)) return;
+      autoNativePromptTriggered = true;
+      try {
+        await triggerPwaInstall();
+      } catch (err) {}
+    };
+
+    window.addEventListener('pointerdown', triggerOnFirstGesture, { once: true, passive: true });
   });
+
+  window.addEventListener('appinstalled', () => {
+    uiState.deferredInstallPrompt = null;
+    syncPwaInstallUiState();
+    showToast(t('pwaBadge'), 'success', 'ALCHEMIST PICKS');
+  });
+
+  const searchPwaBtn = document.getElementById('search-install-pwa-btn');
+  if (searchPwaBtn) {
+    searchPwaBtn.addEventListener('click', async () => {
+      const ok = await triggerPwaInstall();
+      if (!ok) openPwaInstallModal();
+    });
+  }
+
+  const bannerInstallBtn = document.getElementById('pwa-banner-install-btn');
+  if (bannerInstallBtn) {
+    bannerInstallBtn.addEventListener('click', async () => {
+      const ok = await triggerPwaInstall();
+      if (!ok) openPwaInstallModal();
+    });
+  }
+
+  const bannerCloseBtn = document.getElementById('pwa-banner-close-btn');
+  if (bannerCloseBtn) {
+    bannerCloseBtn.addEventListener('click', () => {
+      localStorage.setItem('alch_pwa_banner_dismissed', String(Date.now()));
+      const banner = document.getElementById('pwa-auto-banner');
+      if (banner) banner.classList.add('hidden');
+    });
+  }
+
+  setTimeout(syncPwaInstallUiState, 900);
 
   document.getElementById('pwa-install-btn').addEventListener('click', openPwaInstallModal);
   document.getElementById('pwa-guide-btn').addEventListener('click', openPwaGuideModal);

@@ -174,7 +174,8 @@
   flex: 1 1 250px;
   min-width: 0;
 }
-.search-wrap svg {
+.search-wrap > svg,
+.search-wrap .search-icon-lead {
   position: absolute;
   top: 50%;
   inset-inline-start: 0.9rem;
@@ -1868,4 +1869,119 @@ select.select option {
   font-size: 0.82rem;
   color: var(--text-secondary);
   line-height: 1.65;
+}
+
+
+/* ======================================================================
+   PWA AUTO-INSTALL BANNER & SEARCH-BAR INSTALL ICON (v4.1.0)
+   ====================================================================== */
+.search-wrap .input {
+  padding-inline-end: 2.75rem;
+}
+
+.search-pwa-install-icon {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.45rem;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.search-pwa-install-icon svg {
+  position: static;
+  inset-inline-start: auto;
+  transform: none;
+  color: inherit;
+  pointer-events: none;
+}
+
+.search-pwa-install-icon:hover {
+  transform: translateY(-50%) scale(1.06);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.search-pwa-install-icon.hidden {
+  display: none !important;
+}
+
+.pwa-auto-banner {
+  position: fixed;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  inset-inline: 1rem;
+  max-width: 540px;
+  margin-inline: auto;
+  z-index: 1150;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 18px;
+  background: var(--surface-glass, rgba(16, 20, 29, 0.92));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  animation: pwaBannerSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pwa-auto-banner.hidden {
+  display: none !important;
+}
+
+.pwa-auto-banner-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pwa-auto-banner-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pwa-auto-banner-copy strong {
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.pwa-auto-banner-copy span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.pwa-auto-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+@keyframes pwaBannerSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

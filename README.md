@@ -1,4 +1,4 @@
-# ALCHEMIST PICKS — Modular Executive PWA (`v4.0.0`)
+# ALCHEMIST PICKS — Modular Executive PWA (`v4.1.0`)
 
 Production-ready, zero-build modular Progressive Web App for **alchemistpicks.com**.
 
@@ -8,9 +8,8 @@ Production-ready, zero-build modular Progressive Web App for **alchemistpicks.co
 /
 ├── index.html                 # Main PWA entry shell (SEO, JSON-LD, Zero-Flash Theme)
 ├── manifest.json              # Standalone PWA manifest (any, maskable & monochrome icons)
-├── sw.js                      # Offline-first Service Worker (v4.0.0)
+├── sw.js                      # Offline-first Service Worker (v4.1.0)
 ├── 404.html                   # SPA deep-link redirector (#product-..., #guide-...)
-├── CNAME                      # Custom domain configuration (alchemistpicks.com)
 ├── robots.txt                 # Search & AI crawler rules
 ├── sitemap.xml                # Multilingual sitemap (FA / EN / TR)
 ├── llms.txt                   # AI / LLM discovery summary
@@ -45,3 +44,7 @@ Production-ready, zero-build modular Progressive Web App for **alchemistpicks.co
 1. **GitHub Pages:** Upload all files and folders (`css/`, `js/`, icons, `index.html`, etc.) directly to the root of your repository (`main` branch, `/` root folder).
 2. **cPanel / DirectAdmin (Hostinger / Namecheap):** Upload and extract all files directly inside `public_html/`.
 3. **Android TWA APK (Optional):** After publishing online, enter `https://alchemistpicks.com` in **PWABuilder.com** to package a native Android APK with Material You adaptive icons.
+
+
+## GitHub Pages Note (`v4.1.0`)
+- `CNAME` is intentionally omitted from the root archive so `https://hedazke1am.github.io/alchemist-picks/` deploys immediately with zero custom-domain DNS errors. Add a `CNAME` file containing `alchemistpicks.com` only after pointing your domain DNS records to GitHub Pages.

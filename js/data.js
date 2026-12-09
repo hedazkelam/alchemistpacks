@@ -63,8 +63,17 @@ function getProductArtSVG(artKey) {
 /* ======================================================================
    3. DEFAULT DEMO STATE (8 PRODUCTS, 4 VIDEOS, CLICKS, ORDERS, LEADS)
    ====================================================================== */
-const APP_VERSION = 'v4.0.0';
+const APP_VERSION = 'v4.1.0';
 const VERSION_HISTORY = [
+  {
+    version: 'v4.1.0',
+    date: '2026-12-09',
+    changes: {
+      fa: 'رفع کامل قفل دکمه نصب PWA در کروم و GitHub Pages: اتصال مستقیم <link rel="manifest" href="./manifest.json"> در index.html، تنظیم استاندارد start_url و id نسبی (./) در manifest.json برای نمایش آیکون نصب داخل آدرس‌بار/جستجوی کروم، افزودن دکمه نصب PWA داخل کادر جستجوی سایت و بنر هوشمند نصب خودکار در اولین ورود، مقاوم‌سازی نصب Service Worker با Promise.allSettled در sw.js و حذف CNAME پیش‌فرض برای اجرای بدون خطای DNS روی github.io.',
+      en: 'Full Chrome & GitHub Pages PWA Installability Upgrade: linked static ./manifest.json in index.html, standardized relative id & start_url (./) in manifest.json to unlock Chrome omnibox install icon, added in-search-bar PWA install button + auto first-visit install prompt banner, hardened sw.js pre-caching with Promise.allSettled, and removed default CNAME for clean github.io deployment.',
+      tr: 'Chrome ve GitHub Pages PWA Kurulum Güncellemesi: index.html içine ./manifest.json bağlantısı eklendi, adres çubuğu kurulum simgesini etkinleştirmek için manifest.json içinde göreceli id ve start_url (./) ayarlandı, arama çubuğu içi PWA kurulum düğmesi ve ilk ziyarette otomatik kurulum bannerı eklendi, sw.js önbelleklemesi Promise.allSettled ile güçlendirildi ve github.io dağıtımı için varsayılan CNAME kaldırıldı.'
+    }
+  },
   {
     version: 'v4.0.0',
     date: '2026-12-09',
