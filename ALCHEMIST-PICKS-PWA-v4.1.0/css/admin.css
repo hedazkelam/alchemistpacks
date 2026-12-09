@@ -1,0 +1,345 @@
+/* ALCHEMIST PICKS v4.0.0 — 8-Module Live Admin Center & Multi-Regional Manager */
+
+/* ==========================================================================
+   8. 8-MODULE LIVE ADMIN CENTER
+   ========================================================================== */
+.admin-shell {
+  padding-block: 1.25rem 3rem;
+}
+
+.admin-banner {
+  background: linear-gradient(135deg, var(--bg-surface), var(--bg-elevated));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(0.95rem, 3vw, 1.25rem);
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  max-width: 100%;
+  overflow: hidden;
+}
+.admin-banner-lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  min-width: 0;
+  flex: 1 1 240px;
+  max-width: 100%;
+}
+@media (max-width: 480px) {
+  .header-row-1 {
+    gap: 0.45rem;
+  }
+  .brand-emblem {
+    width: 36px;
+    height: 36px;
+  }
+  #hdr-version-badge {
+    display: none;
+  }
+  .header-actions {
+    gap: 0.35rem;
+  }
+  .auth-header-btn {
+    min-height: 38px;
+    padding-inline: 0.6rem;
+    font-size: 0.74rem;
+  }
+  .auth-header-btn.logged-in {
+    width: 40px;
+    padding: 0;
+  }
+  .auth-header-btn.logged-in .auth-name-txt {
+    display: none;
+  }
+  .admin-toggle-btn.is-site-mode {
+    min-height: 38px;
+    padding-inline: 0.68rem;
+    font-size: 0.76rem;
+  }
+  .admin-banner-lead {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+
+.admin-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+  margin-bottom: 1.2rem;
+}
+
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 44px;
+  padding-inline: 0.95rem;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+.admin-tab:hover {
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+.admin-tab.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+}
+
+.panel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+  margin-bottom: 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 0.85rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.kpi-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1rem;
+}
+.kpi-label {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+}
+.kpi-value {
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  font-weight: 800;
+  color: var(--accent-bright);
+}
+
+/* Internal scrolling wrapper for all tables (zero page overflow) */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+.data-table th, .data-table td {
+  padding: 0.78rem 0.9rem;
+  text-align: start;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+.data-table th {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.data-table tr:last-child td { border-bottom: none; }
+
+/* Pure CSS Analytics Bars */
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.bar-item-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  transition: width 0.35s ease;
+}
+
+.serp-preview {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1rem;
+  direction: ltr;
+  text-align: left;
+}
+.serp-url { font-size: 0.78rem; color: var(--success); margin-bottom: 0.2rem; }
+.serp-title { font-size: 1.05rem; font-weight: 700; color: var(--info); margin-bottom: 0.28rem; }
+.serp-desc { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5; }
+
+.code-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  white-space: pre;
+}
+
+
+/* ==========================================================================
+   19. v3.9.0 MULTI-REGIONAL PRODUCT MANAGEMENT & PLATFORM SYNC STYLES
+   ========================================================================== */
+.regional-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.85rem;
+}
+.regional-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.regional-card.is-disabled {
+  opacity: 0.62;
+  border-color: var(--border-subtle);
+}
+.regional-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.region-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+.region-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 34px;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: all 0.18s ease;
+}
+.region-filter-pill:hover {
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+.region-filter-pill.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+.avail-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding-inline: 0.85rem;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+.avail-toggle-btn.active {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+.product-card.is-region-unavail {
+  border-color: rgba(239, 68, 68, 0.25);
+}
+.reg-mini-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.hdr-icon-btn.is-theme-btn.is-auto-theme::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  inset-inline-end: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  border: 1.5px solid var(--bg-surface);
+  pointer-events: none;
+}
+
+.hidden { display: none !important; }
